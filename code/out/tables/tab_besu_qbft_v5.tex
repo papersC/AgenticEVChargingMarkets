@@ -1,0 +1,10 @@
+\begin{tabular}{lrrrrrrr}\toprule
+ & & & Receipts & \multicolumn{4}{c}{Latency (ms)}\\\cmidrule(l){5-8}
+Experiment & Tx & Tx/s & per s & Mean & Median & p95 & p99\\\midrule
+Sequential, leaves & 200 & -- & -- & 992 & 991 & 1,111 & 1,162\\
+Sequential, batch attestation & 200 & -- & -- & 989 & 990 & 1,077 & 1,096\\
+Closed loop, concurrency 1 & 60 & 1.0 & 16 & 994 & 997 & 1,082 & 1,105\\
+Closed loop, concurrency 8 & 464 & 7.7 & 124 & 986 & 957 & 1,141 & 2,128\\
+Closed loop, concurrency 32 & 1,915 & 31.9 & 511 & 868 & 864 & 1,107 & 1,182\\
+Sequential, one validator stopped & 50 & -- & -- & 2,275 & 1,001 & 5,066 & 5,192\\
+\bottomrule\end{tabular}

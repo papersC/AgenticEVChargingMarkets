@@ -1,0 +1,466 @@
+{
+ "meta": {
+  "hardhat": "2.22.17",
+  "solc": "0.8.24",
+  "optimizer_runs": 200,
+  "evm": "cancun",
+  "deploy_gas_sig": 1007451,
+  "deploy_gas_token": 310421,
+  "reps": 3,
+  "forged_attestation_rejected": true,
+  "forged_claim_rejected": true,
+  "forged_dispute_rejected": true,
+  "token_purchase_lowcarbon": 60389.6,
+  "token_purchase_other": 50102.8
+ },
+ "rows": [
+  {
+   "b": 1,
+   "leaves": 57358,
+   "attested": 62829,
+   "signed": 62856,
+   "verify_claim": 30182
+  },
+  {
+   "b": 2,
+   "leaves": 59656,
+   "attested": 65128,
+   "signed": 69785,
+   "verify_claim": 31580
+  },
+  {
+   "b": 3,
+   "leaves": 63166,
+   "attested": 68630,
+   "signed": 77926,
+   "verify_claim": 32979
+  },
+  {
+   "b": 4,
+   "leaves": 64048,
+   "attested": 69520,
+   "signed": 83448,
+   "verify_claim": 32964
+  },
+  {
+   "b": 5,
+   "leaves": 68746,
+   "attested": 74210,
+   "signed": 92789,
+   "verify_claim": 34386
+  },
+  {
+   "b": 6,
+   "leaves": 69636,
+   "attested": 75120,
+   "signed": 98326,
+   "verify_claim": 34375
+  },
+  {
+   "b": 7,
+   "leaves": 71718,
+   "attested": 77202,
+   "signed": 105039,
+   "verify_claim": 34383
+  },
+  {
+   "b": 8,
+   "leaves": 72588,
+   "attested": 78072,
+   "signed": 110525,
+   "verify_claim": 34372
+  },
+  {
+   "b": 9,
+   "leaves": 78515,
+   "attested": 83995,
+   "signed": 121107,
+   "verify_claim": 35790
+  },
+  {
+   "b": 10,
+   "leaves": 79405,
+   "attested": 84889,
+   "signed": 126617,
+   "verify_claim": 35775
+  },
+  {
+   "b": 11,
+   "leaves": 81467,
+   "attested": 86944,
+   "signed": 133291,
+   "verify_claim": 35759
+  },
+  {
+   "b": 12,
+   "leaves": 82366,
+   "attested": 87842,
+   "signed": 138852,
+   "verify_claim": 35768
+  },
+  {
+   "b": 13,
+   "leaves": 85656,
+   "attested": 91121,
+   "signed": 146759,
+   "verify_claim": 35787
+  },
+  {
+   "b": 14,
+   "leaves": 86539,
+   "attested": 92019,
+   "signed": 152261,
+   "verify_claim": 35768
+  },
+  {
+   "b": 15,
+   "leaves": 88609,
+   "attested": 94094,
+   "signed": 158963,
+   "verify_claim": 35748
+  },
+  {
+   "b": 16,
+   "leaves": 89504,
+   "attested": 94988,
+   "signed": 164509,
+   "verify_claim": 35753
+  },
+  {
+   "b": 17,
+   "leaves": 96618,
+   "attested": 102099,
+   "signed": 176260,
+   "verify_claim": 37169
+  },
+  {
+   "b": 18,
+   "leaves": 97516,
+   "attested": 103001,
+   "signed": 181782,
+   "verify_claim": 37182
+  },
+  {
+   "b": 19,
+   "leaves": 99583,
+   "attested": 105069,
+   "signed": 188493,
+   "verify_claim": 37174
+  },
+  {
+   "b": 20,
+   "leaves": 100486,
+   "attested": 105971,
+   "signed": 194031,
+   "verify_claim": 37171
+  },
+  {
+   "b": 21,
+   "leaves": 103730,
+   "attested": 109200,
+   "signed": 201883,
+   "verify_claim": 37174
+  },
+  {
+   "b": 22,
+   "leaves": 104633,
+   "attested": 110110,
+   "signed": 207429,
+   "verify_claim": 37167
+  },
+  {
+   "b": 23,
+   "leaves": 106724,
+   "attested": 112210,
+   "signed": 214177,
+   "verify_claim": 37151
+  },
+  {
+   "b": 24,
+   "leaves": 107615,
+   "attested": 113096,
+   "signed": 219679,
+   "verify_claim": 37160
+  },
+  {
+   "b": 25,
+   "leaves": 112117,
+   "attested": 117602,
+   "signed": 228814,
+   "verify_claim": 37182
+  },
+  {
+   "b": 26,
+   "leaves": 112987,
+   "attested": 118469,
+   "signed": 234328,
+   "verify_claim": 37163
+  },
+  {
+   "b": 27,
+   "leaves": 115051,
+   "attested": 120533,
+   "signed": 241008,
+   "verify_claim": 37167
+  },
+  {
+   "b": 28,
+   "leaves": 115954,
+   "attested": 121440,
+   "signed": 246591,
+   "verify_claim": 37156
+  },
+  {
+   "b": 29,
+   "leaves": 119251,
+   "attested": 124725,
+   "signed": 254489,
+   "verify_claim": 37155
+  },
+  {
+   "b": 30,
+   "leaves": 120102,
+   "attested": 125584,
+   "signed": 259972,
+   "verify_claim": 37152
+  },
+  {
+   "b": 31,
+   "leaves": 122182,
+   "attested": 127668,
+   "signed": 266684,
+   "verify_claim": 37156
+  },
+  {
+   "b": 32,
+   "leaves": 123073,
+   "attested": 128559,
+   "signed": 272203,
+   "verify_claim": 37153
+  },
+  {
+   "b": 33,
+   "leaves": 131431,
+   "attested": 136914,
+   "signed": 285328,
+   "verify_claim": 38580
+  },
+  {
+   "b": 34,
+   "leaves": 132298,
+   "attested": 137781,
+   "signed": 290831,
+   "verify_claim": 38569
+  },
+  {
+   "b": 35,
+   "leaves": 134395,
+   "attested": 139878,
+   "signed": 297580,
+   "verify_claim": 38577
+  },
+  {
+   "b": 36,
+   "leaves": 135286,
+   "attested": 140773,
+   "signed": 303079,
+   "verify_claim": 38546
+  },
+  {
+   "b": 37,
+   "leaves": 138561,
+   "attested": 144036,
+   "signed": 310964,
+   "verify_claim": 38549
+  },
+  {
+   "b": 38,
+   "leaves": 139456,
+   "attested": 144943,
+   "signed": 316499,
+   "verify_claim": 38562
+  },
+  {
+   "b": 39,
+   "leaves": 141537,
+   "attested": 147024,
+   "signed": 323257,
+   "verify_claim": 38546
+  },
+  {
+   "b": 40,
+   "leaves": 142424,
+   "attested": 147907,
+   "signed": 328764,
+   "verify_claim": 38551
+  },
+  {
+   "b": 41,
+   "leaves": 146946,
+   "attested": 152429,
+   "signed": 337924,
+   "verify_claim": 38569
+  },
+  {
+   "b": 42,
+   "leaves": 147785,
+   "attested": 153272,
+   "signed": 343395,
+   "verify_claim": 38562
+  },
+  {
+   "b": 43,
+   "leaves": 149906,
+   "attested": 155382,
+   "signed": 350169,
+   "verify_claim": 38570
+  },
+  {
+   "b": 44,
+   "leaves": 150765,
+   "attested": 156253,
+   "signed": 355605,
+   "verify_claim": 38559
+  },
+  {
+   "b": 45,
+   "leaves": 154038,
+   "attested": 159514,
+   "signed": 363495,
+   "verify_claim": 38570
+  },
+  {
+   "b": 46,
+   "leaves": 154949,
+   "attested": 160429,
+   "signed": 369054,
+   "verify_claim": 38567
+  },
+  {
+   "b": 47,
+   "leaves": 157039,
+   "attested": 162523,
+   "signed": 375785,
+   "verify_claim": 38567
+  },
+  {
+   "b": 48,
+   "leaves": 157918,
+   "attested": 163406,
+   "signed": 381288,
+   "verify_claim": 38532
+  },
+  {
+   "b": 49,
+   "leaves": 163661,
+   "attested": 169149,
+   "signed": 391703,
+   "verify_claim": 38593
+  },
+  {
+   "b": 50,
+   "leaves": 164504,
+   "attested": 169988,
+   "signed": 397199,
+   "verify_claim": 38578
+  },
+  {
+   "b": 51,
+   "leaves": 166606,
+   "attested": 172091,
+   "signed": 403910,
+   "verify_claim": 38570
+  },
+  {
+   "b": 52,
+   "leaves": 167485,
+   "attested": 172966,
+   "signed": 409390,
+   "verify_claim": 38567
+  },
+  {
+   "b": 53,
+   "leaves": 170779,
+   "attested": 176256,
+   "signed": 417378,
+   "verify_claim": 38574
+  },
+  {
+   "b": 54,
+   "leaves": 171674,
+   "attested": 177159,
+   "signed": 422889,
+   "verify_claim": 38571
+  },
+  {
+   "b": 55,
+   "leaves": 173749,
+   "attested": 179234,
+   "signed": 429609,
+   "verify_claim": 38547
+  },
+  {
+   "b": 56,
+   "leaves": 174604,
+   "attested": 180089,
+   "signed": 435077,
+   "verify_claim": 38548
+  },
+  {
+   "b": 57,
+   "leaves": 179130,
+   "attested": 184615,
+   "signed": 444238,
+   "verify_claim": 38566
+  },
+  {
+   "b": 58,
+   "leaves": 180009,
+   "attested": 185494,
+   "signed": 449770,
+   "verify_claim": 38551
+  },
+  {
+   "b": 59,
+   "leaves": 182076,
+   "attested": 187566,
+   "signed": 456435,
+   "verify_claim": 38567
+  },
+  {
+   "b": 60,
+   "leaves": 182980,
+   "attested": 188469,
+   "signed": 462011,
+   "verify_claim": 38552
+  },
+  {
+   "b": 61,
+   "leaves": 186295,
+   "attested": 191772,
+   "signed": 469985,
+   "verify_claim": 38567
+  },
+  {
+   "b": 62,
+   "leaves": 187202,
+   "attested": 192683,
+   "signed": 475445,
+   "verify_claim": 38564
+  },
+  {
+   "b": 63,
+   "leaves": 189241,
+   "attested": 194727,
+   "signed": 482186,
+   "verify_claim": 38548
+  },
+  {
+   "b": 64,
+   "leaves": 190165,
+   "attested": 195646,
+   "signed": 487674,
+   "verify_claim": 38537
+  }
+ ]
+}

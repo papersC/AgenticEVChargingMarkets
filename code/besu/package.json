@@ -1,0 +1,18 @@
+{
+  "name": "besu-qbft-bench",
+  "version": "1.0.0",
+  "private": true,
+  "description": "QBFT (Hyperledger Besu) measurement of SettlementAnchorSig",
+  "scripts": {
+    "compile": "node scripts/compile.js",
+    "setup": "node scripts/net.js setup",
+    "start": "node scripts/net.js start",
+    "stop": "node scripts/net.js stop",
+    "bench": "node scripts/bench.js"
+  },
+  "dependencies": {
+    "@nomicfoundation/hardhat-ethers": "3.0.8",
+    "ethers": "6.13.4",
+    "hardhat": "2.22.17"
+  }
+}

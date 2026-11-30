@@ -1,0 +1,375 @@
+{
+ "meta": {
+  "date": "2026-11-29T15:36:26.175Z",
+  "finished": "2026-11-29T15:50:29.981Z",
+  "besu_version": "besu/v26.11.3/windows-x86_64/openjdk-java-25",
+  "besu_release": "26.11.3 (official release zip from github.com/hyperledger/besu)",
+  "java": "openjdk version \"25.0.5.1\" 2026-11-17 LTS | OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS) | OpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode, sharing)",
+  "consensus": "QBFT",
+  "fork": "cancun",
+  "evm_version_compiled": "cancun",
+  "solc": "0.8.24",
+  "optimizer_runs": 200,
+  "node_count": 4,
+  "validator_count": 4,
+  "block_period_s": 1,
+  "qbft_request_timeout_s": 4,
+  "deployment": "4 native Besu processes on one Windows host (127.0.0.1), not Docker; JVM heap limit -Xmx2g per node",
+  "chain": {
+   "chain_id": 1337,
+   "block_gas_limit": 30000000,
+   "base_fee_per_gas": 0,
+   "min_gas_price": 0,
+   "shanghai_active_from_genesis": true,
+   "cancun_active_from_genesis": true,
+   "validators_in_set": 4,
+   "peers_per_node": [
+    3,
+    3,
+    3,
+    3
+   ]
+  },
+  "machine": {
+   "cpu_model": "13th Gen Intel(R) Core(TM) i7-13650HX",
+   "logical_cores": 20,
+   "physical_cores": 14,
+   "ram_gb": 63.715,
+   "os": "Microsoft Windows 11 Home 10.0.26300 (x64)",
+   "node_js": "v22.22.2"
+  },
+  "contract": "SettlementAnchorSig",
+  "contract_address": "0x66fcf0a5bd340d33c537aeed60b517810211f845",
+  "deploy_gas": 1007451,
+  "hardhat_deploy_gas": 1007451,
+  "source_sha256": {
+   "SettlementAnchor.sol": "263254f581c7fba912f1316952a0984c606633976062f7f926ab1902e4324260",
+   "SettlementAnchorSig.sol": "1c152ef7730ab361f5a90f09cd498055218e6813bb09bf5f08f496161277f40c"
+  },
+  "batches_anchored_on_chain": 2952,
+  "method": {
+   "client": "single Node.js process, raw signed legacy transactions (gasPrice 0) via HTTP JSON-RPC to validator 1",
+   "latency": "time from just before eth_sendRawTransaction to the moment the client has read the receipt of the including block (1 confirmation; QBFT blocks are final)",
+   "receipt_detection": "one poller calls eth_blockNumber every 10 ms and reads eth_getBlockReceipts for each new block",
+   "percentiles": "linear interpolation between order statistics",
+   "latency_sequential": "transactions sent one at a time; each is submitted right after the previous receipt, so submissions are phase-locked to block arrival",
+   "throughput": "closed loop, one funded sender account per concurrency slot, 60 s window; only transactions whose receipt was read inside the window are counted",
+   "leaves": "random 32-byte values; Merkle tree and attestation digest built as in code/v4/measure_sig.js"
+  },
+  "raw_rows": 2951,
+  "raw_file": "besu_qbft_raw.csv"
+ },
+ "gas_check": {
+  "batch_sizes": [
+   1,
+   4,
+   16,
+   64
+  ],
+  "samples_per_cell": 3,
+  "reference": "code/out/gas_sig.json",
+  "largest_relative_difference": 0.0009588897799783813,
+  "largest_relative_difference_pct": 0.096,
+  "rows": [
+   {
+    "b": 1,
+    "samples_per_variant": 3,
+    "leaves": {
+     "besu_gas_samples": [
+      57413,
+      57413,
+      57413
+     ],
+     "besu_mean_gas": 57413,
+     "hardhat_gas": 57358,
+     "rel_diff": 0.0009588897799783813
+    },
+    "attested": {
+     "besu_gas_samples": [
+      62829,
+      62829,
+      62829
+     ],
+     "besu_mean_gas": 62829,
+     "hardhat_gas": 62829,
+     "rel_diff": 0
+    }
+   },
+   {
+    "b": 4,
+    "samples_per_variant": 3,
+    "leaves": {
+     "besu_gas_samples": [
+      64103,
+      64103,
+      64091
+     ],
+     "besu_mean_gas": 64099,
+     "hardhat_gas": 64048,
+     "rel_diff": 0.0007962777916562578
+    },
+    "attested": {
+     "besu_gas_samples": [
+      69508,
+      69508,
+      69496
+     ],
+     "besu_mean_gas": 69504,
+     "hardhat_gas": 69520,
+     "rel_diff": 0.00023014959723820482
+    }
+   },
+   {
+    "b": 16,
+    "samples_per_variant": 3,
+    "leaves": {
+     "besu_gas_samples": [
+      89547,
+      89523,
+      89547
+     ],
+     "besu_mean_gas": 89539,
+     "hardhat_gas": 89504,
+     "rel_diff": 0.0003910439756882374
+    },
+    "attested": {
+     "besu_gas_samples": [
+      94976,
+      95000,
+      94952
+     ],
+     "besu_mean_gas": 94976,
+     "hardhat_gas": 94988,
+     "rel_diff": 0.00012633174716806332
+    }
+   },
+   {
+    "b": 64,
+    "samples_per_variant": 3,
+    "leaves": {
+     "besu_gas_samples": [
+      190196,
+      190184,
+      190220
+     ],
+     "besu_mean_gas": 190200,
+     "hardhat_gas": 190165,
+     "rel_diff": 0.00018405069281939368
+    },
+    "attested": {
+     "besu_gas_samples": [
+      195594,
+      195594,
+      195618
+     ],
+     "besu_mean_gas": 195602,
+     "hardhat_gas": 195646,
+     "rel_diff": 0.0002248959856066569
+    }
+   }
+  ]
+ },
+ "latency": {
+  "batch_size": 16,
+  "samples_per_variant": 200,
+  "anchorLeaves": {
+   "n": 200,
+   "mean_ms": 991.886,
+   "median_ms": 990.59,
+   "p95_ms": 1111.076,
+   "p99_ms": 1161.502,
+   "min_ms": 786.659,
+   "max_ms": 1196.96
+  },
+  "anchorLeavesAttested": {
+   "n": 200,
+   "mean_ms": 988.946,
+   "median_ms": 990.335,
+   "p95_ms": 1076.5,
+   "p99_ms": 1096.243,
+   "min_ms": 838.805,
+   "max_ms": 1135.091
+  }
+ },
+ "throughput": {
+  "batch_size": 16,
+  "variant": "anchorLeaves",
+  "window_s": 60,
+  "levels": [
+   {
+    "concurrency": 1,
+    "window_s": 60,
+    "variant": "anchorLeaves",
+    "batch_size": 16,
+    "committed_tx_in_window": 60,
+    "tx_completed_after_window": 1,
+    "tx_per_s": 1,
+    "settled_receipts_per_s": 16,
+    "latency": {
+     "n": 60,
+     "mean_ms": 993.591,
+     "median_ms": 996.553,
+     "p95_ms": 1082.464,
+     "p99_ms": 1104.7,
+     "min_ms": 869.482,
+     "max_ms": 1111.989
+    },
+    "p95_latency_ms": 1082.464,
+    "max_tx_in_one_block": 1,
+    "block_interval": {
+     "blocks": 60,
+     "intervals": 59,
+     "header_timestamp_mean_s": 1,
+     "header_timestamp_max_s": 1,
+     "client_observed_mean_ms": 999.301,
+     "client_observed_max_ms": 1115.905
+    },
+    "drain_ms_after_window": 1038.774
+   },
+   {
+    "concurrency": 8,
+    "window_s": 60,
+    "variant": "anchorLeaves",
+    "batch_size": 16,
+    "committed_tx_in_window": 464,
+    "tx_completed_after_window": 8,
+    "tx_per_s": 7.733,
+    "settled_receipts_per_s": 123.733,
+    "latency": {
+     "n": 464,
+     "mean_ms": 985.941,
+     "median_ms": 957.047,
+     "p95_ms": 1140.917,
+     "p99_ms": 2128.189,
+     "min_ms": 720.377,
+     "max_ms": 2150.373
+    },
+    "p95_latency_ms": 1140.917,
+    "max_tx_in_one_block": 8,
+    "block_interval": {
+     "blocks": 60,
+     "intervals": 59,
+     "header_timestamp_mean_s": 1,
+     "header_timestamp_max_s": 1,
+     "client_observed_mean_ms": 995.57,
+     "client_observed_max_ms": 1681.706
+    },
+    "drain_ms_after_window": 1006.878
+   },
+   {
+    "concurrency": 32,
+    "window_s": 60,
+    "variant": "anchorLeaves",
+    "batch_size": 16,
+    "committed_tx_in_window": 1915,
+    "tx_completed_after_window": 28,
+    "tx_per_s": 31.917,
+    "settled_receipts_per_s": 510.667,
+    "latency": {
+     "n": 1915,
+     "mean_ms": 868.208,
+     "median_ms": 864.411,
+     "p95_ms": 1106.842,
+     "p99_ms": 1181.656,
+     "min_ms": 559.899,
+     "max_ms": 1680.317
+    },
+    "p95_latency_ms": 1106.842,
+    "max_tx_in_one_block": 32,
+    "block_interval": {
+     "blocks": 60,
+     "intervals": 59,
+     "header_timestamp_mean_s": 1,
+     "header_timestamp_max_s": 1,
+     "client_observed_mean_ms": 999.301,
+     "client_observed_max_ms": 1297.373
+    },
+    "drain_ms_after_window": 914.567
+   }
+  ]
+ },
+ "finality": {
+  "note": "QBFT has immediate finality: a block is final when committed, so the block interval is the finality cadence. Intervals are taken between consecutive blocks inside the three load windows.",
+  "samples": 177,
+  "header_timestamp_mean_s": 1,
+  "header_timestamp_max_s": 1,
+  "client_observed_mean_ms": 998.057,
+  "client_observed_max_ms": 1681.706
+ },
+ "fault_test": {
+  "one_validator_stopped": {
+   "stopped_node": 4,
+   "running_validators": 3,
+   "validators_in_set": 4,
+   "peers_of_node1": 2,
+   "variant": "anchorLeaves",
+   "batch_size": 16,
+   "latency": {
+    "n": 50,
+    "mean_ms": 2275.322,
+    "median_ms": 1000.616,
+    "p95_ms": 5066.262,
+    "p99_ms": 5192.154,
+    "min_ms": 737.694,
+    "max_ms": 5295.208
+   },
+   "blocks_committed_during_test": 51,
+   "blocks_still_commit": true,
+   "block_interval": {
+    "blocks": 51,
+    "intervals": 50,
+    "header_timestamp_mean_s": 2.28,
+    "header_timestamp_max_s": 5,
+    "client_observed_mean_ms": 2279.245,
+    "client_observed_max_ms": 5299.098
+   }
+  },
+  "two_validators_stopped": {
+   "stopped_nodes": [
+    3,
+    4
+   ],
+   "running_validators": 2,
+   "observation_s": 30.265,
+   "block_at_start": 670,
+   "block_at_end": 670,
+   "new_blocks": 0,
+   "chain_halted": true
+  },
+  "restart": {
+   "restarted_nodes": [
+    3,
+    4
+   ],
+   "recovered": true,
+   "time_to_all_4_synced_and_producing_s": 75.298,
+   "tx_committed_after_restart": true,
+   "node_status": [
+    {
+     "node": 1,
+     "pid": "39984",
+     "block": 674,
+     "peers": 3
+    },
+    {
+     "node": 2,
+     "pid": "52960",
+     "block": 674,
+     "peers": 3
+    },
+    {
+     "node": 3,
+     "pid": "33300",
+     "block": 674,
+     "peers": 3
+    },
+    {
+     "node": 4,
+     "pid": "53304",
+     "block": 674,
+     "peers": 3
+    }
+   ]
+  }
+ }
+}
