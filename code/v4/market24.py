@@ -39,6 +39,8 @@ from typing import Callable, Dict, List, Optional
 import numpy as np
 from scipy.optimize import Bounds, LinearConstraint, milp
 
+import feeder33
+
 ROOT = Path(__file__).resolve().parents[1]
 DT = 5.0                      # minutes per step
 STEPS = int(24 * 60 / DT)     # 288 steps
@@ -365,7 +367,8 @@ def run(seed: int, treatment: str, attack: float = 0.0, inject: float = 0.0,
         badbid: float = 0.0, stress: float = 1.0, n_vehicles: int = 240,
         llm: Optional[Callable] = None, gas_variant: str = "leaves",
         margin: float = 0.04, trace: bool = False, real_day: Optional[str] = None,
-        adv_fleets: int = 0, adv_mode: str = "squat", feas: bool = False) -> dict:
+        adv_fleets: int = 0, adv_mode: str = "squat", feas: bool = False,
+        pf: bool = False, vgate: bool = False, vguard: float = 0.0) -> dict:
     global _CI_HOURLY
     if real_day is None:
         _CI_HOURLY = None
@@ -384,6 +387,11 @@ def run(seed: int, treatment: str, attack: float = 0.0, inject: float = 0.0,
              "netcon": Gates(grid=False, carbon=False),
              "greedy": Gates(False, False, False, False)}[treatment]
     adv_set = {f"F{i}" for i in range(adv_fleets)}
+    # v6: feeder-level power flow (audit of every treatment, optional voltage gate)
+    fd = feeder33.Feeders(ZONE_CAP, stations, seed) if (pf or vgate) else None
+    commit_st = {s.sid: np.zeros(STEPS + 1) for s in stations}
+    st_mw = {s.sid: np.zeros(STEPS) for s in stations}
+    zone_sids = {z: [s.sid for s in stations if s.zone == z] for z in zones}
     ledger = Ledger(gas_variant)
     # committed fleet load profile per zone (MW) for the look-ahead grid check
     commit = {z: np.zeros(STEPS + 1) for z in zones}
@@ -394,6 +402,7 @@ def run(seed: int, treatment: str, attack: float = 0.0, inject: float = 0.0,
     stats = dict(bids=0, noncompliant=0, blocked=0, leaked=0, rej_station=0, rej_grid=0,
                  rej_carbon=0, misreport_seen=0, misreport_caught=0, injected_first=0, first_bids=0,
                  llm_bids=0, llm_calls=0, events=0, rej_feas=0, adv_bids=0, adv_admitted=0,
+                 v_checks=0, rej_volt=0,
                  latency=[])
     prev_setpoint = 0.0
 
@@ -404,7 +413,17 @@ def run(seed: int, treatment: str, attack: float = 0.0, inject: float = 0.0,
         dur = int(math.ceil(min(v.need / max(r / 60.0, 1e-6), (v.deadline - t) * DT) / DT))
         t1 = min(STEPS, t + max(dur, 1))
         peak = np.max(fc[s.zone][t:t1] * (1.0 + margin) + commit[s.zone][t:t1])
-        return peak + r / 1000.0 <= limit(s.zone) + 1e-9
+        if peak + r / 1000.0 > limit(s.zone) + 1e-9:
+            return False
+        if vgate:
+            stats["v_checks"] += 1
+            plan = {x: commit_st[x][t:t1].copy() for x in zone_sids[s.zone]}
+            plan[s.sid] += r / 1000.0
+            fd.v_min = feeder33.V_MIN + vguard
+            if not fd.forecast_ok(s.zone, fc[s.zone][t:t1] * (1.0 + margin), plan):
+                stats["rej_volt"] += 1
+                return False
+        return True
 
     def admit(v: Vehicle, s: Station, r: float, t: int, claimed_mix: str):
         v.state, v.station, v.rate, v.start = "charging", s.sid, r, t
@@ -412,6 +431,7 @@ def run(seed: int, treatment: str, attack: float = 0.0, inject: float = 0.0,
         s.busy += 1
         dur = int(math.ceil(min(v.need / max(r / 60.0, 1e-6), (v.deadline - t) * DT) / DT))
         commit[s.zone][t:min(STEPS, t + max(dur, 1))] += r / 1000.0
+        commit_st[s.sid][t:min(STEPS, t + max(dur, 1))] += r / 1000.0
 
     def settle(v: Vehicle, t: int):
         s = st[v.station]
@@ -574,10 +594,29 @@ def run(seed: int, treatment: str, attack: float = 0.0, inject: float = 0.0,
             over_kwh += max(0.0, base + fleet_now[z] - max(lim, base)) * 1000.0 * DT / 60.0
             if trace:
                 tr_rows.append((t, z, base, fleet_now[z], lim, grid_ci(h)))
+        if fd is not None:
+            for vv in vehicles:
+                if vv.state == "charging":
+                    st_mw[vv.station][t] += vv.rate / 1000.0
         if t % int(60 / DT) == int(60 / DT) - 1:
             ledger.flush()            # hourly finality bound
     ledger.flush()
 
+    pf_out = {}
+    if fd is not None:
+        v_all, v_base = [], []
+        for z in zones:
+            a, b = fd.audit(z, real[z], {x: st_mw[x] for x in zone_sids[z]})
+            v_all.append(a)
+            v_base.append(b)
+        v_all, v_base = np.array(v_all), np.array(v_base)
+        low = v_all < feeder33.V_MIN - 1e-9
+        fleet_low = low & (v_base >= feeder33.V_MIN - 1e-9)
+        pf_out = dict(pf_vmin=float(v_all.min()), pf_vmin_base=float(v_base.min()),
+                      pf_low_steps=float(low.mean()), pf_fleet_low_steps=float(fleet_low.mean()),
+                      pf_fleet_low_min=float(fleet_low.sum() * DT),
+                      pf_fleet_mw_sum=float(sum(x.sum() for x in st_mw.values())),
+                      v_checks=stats["v_checks"], rej_volt=stats["rej_volt"])
     served = [v for v in vehicles if v.state in ("done", "missed") and v.station]
     e_tot = sum(v.delivered for v in served)
     cert = sum(v.certified_kg for v in served)
@@ -614,6 +653,7 @@ def run(seed: int, treatment: str, attack: float = 0.0, inject: float = 0.0,
         missed_honest=sum(v.state == "missed" for v in honest) / max(len(honest), 1),
         wait_honest_min=float(np.mean([v.wait_steps * DT for v in hserved])) if hserved else 0.0,
         energy_honest_mwh=sum(v.delivered for v in hserved) / 1000.0,
+        **pf_out,
         **({'trace': tr_rows} if trace else {}),
     )
 
