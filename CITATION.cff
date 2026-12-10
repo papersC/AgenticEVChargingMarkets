@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "AgenticEVChargingMarkets"
+license: MIT
+repository-code: "https://github.com/papersC/AgenticEVChargingMarkets"
+authors:
+  - family-names: "Almi'ani"
+    given-names: "Khaled"
+    orcid: "https://orcid.org/0000-0002-8869-2157"
+  - family-names: "Akoub"
+    given-names: "Moh'd"
+  - family-names: "Ababneh"
+    given-names: "Nedal"
+  - family-names: "Alrawashdeh"
+    given-names: "Tawfiq"
+preferred-citation:
+  type: article
+  title: "Agentic EV Fleet Charging Markets with Auditable Carbon Attribution and Grid-Constraint Settlement"
+  authors:
+    - family-names: "Almi'ani"
+      given-names: "Khaled"
+    - family-names: "Akoub"
+      given-names: "Moh'd"
+    - family-names: "Ababneh"
+      given-names: "Nedal"
+    - family-names: "Alrawashdeh"
+      given-names: "Tawfiq"
+  journal: "Sustainable Energy, Grids and Networks"
+  year: 2026
+  notes: "Submitted"

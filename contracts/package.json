@@ -1,0 +1,14 @@
+{
+  "name": "ev-settlement-anchor",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "gas": "hardhat run scripts/measure_gas.js",
+    "gas:sig": "hardhat run scripts/measure_sig.js"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ethers": "3.0.8",
+    "ethers": "6.13.4",
+    "hardhat": "2.22.17"
+  }
+}

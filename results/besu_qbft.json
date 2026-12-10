@@ -1,0 +1,153 @@
+{
+ "besu_version": "26.11.3",
+ "validators": 4,
+ "block_period_s": 1,
+ "request_timeout_s": 4,
+ "chain_id": 1337,
+ "gas_limit": 30000000,
+ "batch": 16,
+ "deploy_gas": 972800,
+ "host": {
+  "cpu": "Intel(R) Xeon(R) Processor",
+  "logical_cpus": 8,
+  "ram_gb": 16,
+  "besu_cpus": "4-7"
+ },
+ "gas_comparison": [
+  {
+   "b": 1,
+   "variant": "leaves",
+   "besu_mean": 57383,
+   "hardhat": 57387,
+   "rel_diff_pct": 0.006970219736177183
+  },
+  {
+   "b": 1,
+   "variant": "attested",
+   "besu_mean": 63190,
+   "hardhat": 63190,
+   "rel_diff_pct": 0
+  },
+  {
+   "b": 4,
+   "variant": "leaves",
+   "besu_mean": 64081,
+   "hardhat": 64073,
+   "rel_diff_pct": 0.012485758431788741
+  },
+  {
+   "b": 4,
+   "variant": "attested",
+   "besu_mean": 69873,
+   "hardhat": 69869,
+   "rel_diff_pct": 0.0057249996421875225
+  },
+  {
+   "b": 16,
+   "variant": "leaves",
+   "besu_mean": 89541,
+   "hardhat": 89521,
+   "rel_diff_pct": 0.022341126663017616
+  },
+  {
+   "b": 16,
+   "variant": "attested",
+   "besu_mean": 95345,
+   "hardhat": 95333,
+   "rel_diff_pct": 0.0125874565994986
+  },
+  {
+   "b": 64,
+   "variant": "leaves",
+   "besu_mean": 190170,
+   "hardhat": 190170,
+   "rel_diff_pct": 0
+  },
+  {
+   "b": 64,
+   "variant": "attested",
+   "besu_mean": 195974,
+   "hardhat": 195990,
+   "rel_diff_pct": 0.008163681820501046
+  }
+ ],
+ "gas_max_rel_diff_pct": 0.022341126663017616,
+ "sequential": {
+  "leaves": {
+   "n": 200,
+   "mean": 997.945,
+   "median": 997.5,
+   "p95": 1021,
+   "p99": 1036.01
+  },
+  "attested": {
+   "n": 200,
+   "mean": 997.685,
+   "median": 996,
+   "p95": 1020.05,
+   "p99": 1029.02
+  }
+ },
+ "load_seconds": 60,
+ "load": [
+  {
+   "conc": 1,
+   "tx": 60,
+   "tps": 1,
+   "receipts_per_s": 16,
+   "n": 60,
+   "mean": 998.4666666666667,
+   "median": 997.5,
+   "p95": 1023.05,
+   "p99": 1036.51,
+   "max_tx_per_block": 1
+  },
+  {
+   "conc": 8,
+   "tx": 488,
+   "tps": 8.133333333333333,
+   "receipts_per_s": 130.13333333333333,
+   "n": 488,
+   "mean": 996.4241803278688,
+   "median": 997,
+   "p95": 1040,
+   "p99": 1048,
+   "max_tx_per_block": 8
+  },
+  {
+   "conc": 32,
+   "tx": 1952,
+   "tps": 32.53333333333333,
+   "receipts_per_s": 520.5333333333333,
+   "n": 1952,
+   "mean": 995.9779713114754,
+   "median": 997,
+   "p95": 1066.45,
+   "p99": 1084,
+   "max_tx_per_block": 32
+  }
+ ],
+ "interval": {
+  "samples": 176,
+  "mean_s": 1,
+  "max_s": 1,
+  "seen_mean_ms": 999.6079545454545,
+  "seen_max_ms": 1044
+ },
+ "fault": {
+  "n": 50,
+  "mean": 2312.92,
+  "median": 1003,
+  "p95": 5019,
+  "p99": 5021.53,
+  "blocks": 50,
+  "interval_mean_s": 2.36,
+  "interval_max_s": 5
+ },
+ "halt": {
+  "seconds": 30,
+  "new_blocks": 0
+ },
+ "recovery_s": 69.073,
+ "raw_rows": 2975
+}

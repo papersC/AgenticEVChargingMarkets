@@ -1,0 +1,19 @@
+# raw downloads (fetch with `python -m evmarket.real_data`)
+data/raw/
+data/processed/
+*.part
+# environments / caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+contracts/node_modules/
+contracts/artifacts/
+contracts/cache/
+# Besu network working directory and downloaded tools
+besu/work/
+tools/
+# large or regenerable outputs
+figures/*.png
+results/*.log
+nohup.out
